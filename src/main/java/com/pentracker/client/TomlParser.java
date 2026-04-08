@@ -36,6 +36,7 @@ public class TomlParser {
         public boolean suppressKeyReceived = false;
         public boolean suppressKeyWithdraw = false;
         public boolean suppressMiningNotifications = false;
+        public boolean suppressVaultNotifications = true;
         // Vault
         public int vaultNavCooldownMs = 1000;
         // Fishing
@@ -103,6 +104,7 @@ public class TomlParser {
                     case "suppress_key_received"   -> config.display.suppressKeyReceived   = parseBool(value);
                     case "suppress_key_withdraw"         -> config.display.suppressKeyWithdraw         = parseBool(value);
                     case "suppress_mining_notifications" -> config.display.suppressMiningNotifications = parseBool(value);
+                    case "suppress_vault_notifications"  -> config.display.suppressVaultNotifications  = parseBool(value);
                     case "vault_nav_cooldown_ms"   -> config.display.vaultNavCooldownMs    = parseInt(value);
                     case "fish_tax_percent"        -> config.display.fishTaxPercent        = parseDouble(value);
                 }

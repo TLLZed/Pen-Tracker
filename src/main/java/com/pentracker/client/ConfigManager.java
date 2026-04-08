@@ -109,6 +109,7 @@ public class ConfigManager {
             content = setOrAdd(content, "suppress_key_received",  String.valueOf(d.suppressKeyReceived));
             content = setOrAdd(content, "suppress_key_withdraw",        String.valueOf(d.suppressKeyWithdraw));
             content = setOrAdd(content, "suppress_mining_notifications", String.valueOf(d.suppressMiningNotifications));
+            content = setOrAdd(content, "suppress_vault_notifications",  String.valueOf(d.suppressVaultNotifications));
             content = setOrAdd(content, "vault_nav_cooldown_ms",  String.valueOf(d.vaultNavCooldownMs));
             content = setOrAdd(content, "fish_tax_percent",       String.valueOf(d.fishTaxPercent));
             content = setOrAdd(content, "vault_count",            String.valueOf(d.vaultCount));

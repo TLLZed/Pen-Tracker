@@ -44,6 +44,7 @@ public class PenTrackerConfigScreen extends Screen {
         draft.suppressKeyReceived  = src.suppressKeyReceived;
         draft.suppressKeyWithdraw  = src.suppressKeyWithdraw;
         draft.suppressMiningNotifications = src.suppressMiningNotifications;
+        draft.suppressVaultNotifications  = src.suppressVaultNotifications;
         draft.vaultNavCooldownMs   = src.vaultNavCooldownMs;
         draft.fishTaxPercent       = src.fishTaxPercent;
         draft.vaultCount           = src.vaultCount;
@@ -137,6 +138,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = toggle(g, y, mouseX, mouseY, "Suppress Key Received",   "Hide 'Crates / Mining key' messages",  draft.suppressKeyReceived,  "suppressKeyReceived",  viewTop, viewBottom);
         y = toggle(g, y, mouseX, mouseY, "Suppress Fish Sell",      "Hide fish merchant sell messages",     draft.suppressFishSell,     "suppressFishSell",     viewTop, viewBottom);
         y = toggle(g, y, mouseX, mouseY, "Suppress Mining Notices", "Hide 'Mining > ...' notifications",   draft.suppressMiningNotifications, "suppressMiningNotifications", viewTop, viewBottom);
+        y = toggle(g, y, mouseX, mouseY, "Suppress Vault Notices", "Hide 'Vault #X opened/closed' messages", draft.suppressVaultNotifications,  "suppressVaultNotifications",  viewTop, viewBottom);
 
         y = section(g, y, "§aVault", viewTop, viewBottom);
         y = editRow(g, y, "Vault Count", boxVaultCount, viewTop, viewBottom);
@@ -237,6 +239,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = checkToggle(y, mx, my, "suppressKeyReceived");
         y = checkToggle(y, mx, my, "suppressFishSell");
         y = checkToggle(y, mx, my, "suppressMiningNotifications");
+        y = checkToggle(y, mx, my, "suppressVaultNotifications");
 
         y = skipSection(y);
         y = skipEdit(y); // vaultCount
@@ -261,6 +264,7 @@ public class PenTrackerConfigScreen extends Screen {
                 case "suppressKeyReceived"  -> draft.suppressKeyReceived  = !draft.suppressKeyReceived;
                 case "suppressFishSell"             -> draft.suppressFishSell             = !draft.suppressFishSell;
                 case "suppressMiningNotifications"  -> draft.suppressMiningNotifications  = !draft.suppressMiningNotifications;
+                case "suppressVaultNotifications"   -> draft.suppressVaultNotifications   = !draft.suppressVaultNotifications;
             }
         }
         return y + ENTRY_H;

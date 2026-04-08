@@ -107,6 +107,10 @@ public class PenTrackerClient implements ClientModInitializer {
                 ConfigManager cm = configManager;
                 if (cm.getDisplay().suppressMiningNotifications) return false;
             }
+            if (text.startsWith("Vaults") && (text.contains("opened!") || text.contains("closed!"))) {
+                ConfigManager cm = configManager;
+                if (cm.getDisplay().suppressVaultNotifications) return false;
+            }
             return true;
         });
 
