@@ -209,20 +209,22 @@ public class TrackerOverlay {
         ctx.fill(x + 1, curY, x + w - 1, curY + TOP_BAR_HEIGHT, topBarBg);
 
         if ("prestige".equals(mode)) {
-            TomlParser.PrestigeConfig pc = configManager.getPrestige(prestigeLevel);
+            // Current level config for bonuses, next level config for requirements
+            TomlParser.PrestigeConfig pc     = configManager.getPrestige(prestigeLevel);
+            TomlParser.PrestigeConfig nextPc = configManager.getPrestige(prestigeLevel + 1);
             String right = String.format("+%.1f%% x%.2fsh", pc.moneyBonusPercent, pc.shardMultiplier);
             ctx.drawString(tr, right, x + w - PADDING - tr.width(right), curY + 5, dimCol, false);
             String left = "P" + prestigeLevel + "  ";
             ctx.drawString(tr, left, x + PADDING, curY + 5, accentCol, false);
-            if (pc.moneyRequirement > 0 || pc.shardRequirement > 0) {
+            if (nextPc.moneyRequirement > 0 || nextPc.shardRequirement > 0) {
                 double moneyBal = balancePoller.getCurrentBalance();
                 double shardBal = shardTracker.getCurrentBalance();
                 String mid = "Need: ";
-                if (pc.moneyRequirement > 0 && moneyBal >= 0)
-                    mid += formatMoney(Math.max(0, pc.moneyRequirement - moneyBal));
-                if (pc.moneyRequirement > 0 && pc.shardRequirement > 0) mid += " & ";
-                if (pc.shardRequirement > 0 && shardBal >= 0)
-                    mid += formatShards(Math.max(0, pc.shardRequirement - shardBal)) + "sh";
+                if (nextPc.moneyRequirement > 0 && moneyBal >= 0)
+                    mid += formatMoney(Math.max(0, nextPc.moneyRequirement - moneyBal));
+                if (nextPc.moneyRequirement > 0 && nextPc.shardRequirement > 0) mid += " & ";
+                if (nextPc.shardRequirement > 0 && shardBal >= 0)
+                    mid += formatShards(Math.max(0, nextPc.shardRequirement - shardBal)) + "sh";
                 int midX = x + PADDING + tr.width(left);
                 int rightEdge = x + w - PADDING - tr.width(right) - 4;
                 if (midX + tr.width(mid) > rightEdge) {

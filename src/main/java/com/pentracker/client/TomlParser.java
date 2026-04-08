@@ -36,7 +36,7 @@ public class TomlParser {
         public boolean suppressKeyReceived = false;
         public boolean suppressKeyWithdraw = false;
         public boolean suppressMiningNotifications = false;
-        public boolean suppressVaultNotifications = true;
+        public boolean suppressVaultNotifications = false;
         // Vault
         public int vaultNavCooldownMs = 1000;
         // Fishing
