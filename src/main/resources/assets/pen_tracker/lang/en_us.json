@@ -1,0 +1,8 @@
+{
+  "key.pen_tracker.toggle": "Toggle PEN Tracker",
+  "key.pen_tracker.reload": "Reload PEN Tracker Config",
+  "key.pen_tracker.vault_browser": "Open Vault Browser",
+  "key.pen_tracker.minetop": "Send /minetop",
+  "key.pen_tracker.ah_sell": "AH Sell (100000000000 -b)",
+  "category.pen_tracker": "PEN Tracker"
+}

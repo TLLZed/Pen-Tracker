@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.pentracker.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ContainerSetContentMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,503 @@
+# ============================================================
+#  PEN TRACKER - Config File
+#  Location: .minecraft/config/pen_tracker.toml
+#
+#  - Reload happens automatically every 5 minutes
+#  - Press the reload keybind (default: R) to force reload
+#  - Items NOT listed here are completely ignored by the mod
+#  - "base_shards" is optional — omit if item gives no shards
+# ============================================================
+
+# ============================================================
+#  PRESTIGE MULTIPLIERS
+#
+#  money_bonus_percent = added % on top of base money value
+#    e.g. 20 means base_money + 20% of base_money
+#
+#  shard_multiplier = multiplied against base shard value
+#    e.g. 1.1 means base_shards x 1.1
+#
+#  All values start at defaults — tune each prestige to match
+#  your server's actual rates as you discover them.
+# ============================================================
+[display]
+window_x = 380
+window_y = 10
+prestige_level = 32
+mode = "prestige"
+vault_count = 11
+
+[[prestige]]
+level = 0
+money_bonus_percent = 0
+shard_multiplier = 1.0
+money_requirement = 0
+shard_requirement = 0
+
+[[prestige]]
+level = 1
+money_bonus_percent = 7
+shard_multiplier = 1.0
+money_requirement = 18500000
+shard_requirement = 250
+
+[[prestige]]
+level = 2
+money_bonus_percent = 9
+shard_multiplier = 1.0
+money_requirement = 18700000
+shard_requirement = 500
+
+[[prestige]]
+level = 3
+money_bonus_percent = 11
+shard_multiplier = 1.0
+money_requirement = 19100000
+shard_requirement = 650
+
+[[prestige]]
+level = 4
+money_bonus_percent = 13
+shard_multiplier = 1.0
+money_requirement = 19300000
+shard_requirement = 800
+
+[[prestige]]
+level = 5
+money_bonus_percent = 15
+shard_multiplier = 1.0
+money_requirement = 19500000
+shard_requirement = 1000
+
+[[prestige]]
+level = 6
+money_bonus_percent = 17
+shard_multiplier = 1.0
+money_requirement = 19800000
+shard_requirement = 1250
+
+[[prestige]]
+level = 7
+money_bonus_percent = 19
+shard_multiplier = 1.0
+money_requirement = 20000000
+shard_requirement = 1500
+
+[[prestige]]
+level = 8
+money_bonus_percent = 21
+shard_multiplier = 1.0
+money_requirement = 20500000
+shard_requirement = 1700
+
+[[prestige]]
+level = 9
+money_bonus_percent = 23
+shard_multiplier = 1.0
+money_requirement = 21000000
+shard_requirement = 1900
+
+[[prestige]]
+level = 10
+money_bonus_percent = 25
+shard_multiplier = 1.0
+money_requirement = 21500000
+shard_requirement = 2500
+
+[[prestige]]
+level = 11
+money_bonus_percent = 27
+shard_multiplier = 1.0
+money_requirement = 22500000
+shard_requirement = 2800
+
+[[prestige]]
+level = 12
+money_bonus_percent = 29
+shard_multiplier = 1.0
+money_requirement = 23500000
+shard_requirement = 3000
+
+[[prestige]]
+level = 13
+money_bonus_percent = 31
+shard_multiplier = 1.0
+money_requirement = 24500000
+shard_requirement = 3200
+
+[[prestige]]
+level = 14
+money_bonus_percent = 33
+shard_multiplier = 1.0
+money_requirement = 25500000
+shard_requirement = 3400
+
+[[prestige]]
+level = 15
+money_bonus_percent = 35
+shard_multiplier = 1.0
+money_requirement = 26500000
+shard_requirement = 3600
+
+[[prestige]]
+level = 16
+money_bonus_percent = 37
+shard_multiplier = 1.0
+money_requirement = 27500000
+shard_requirement = 3800
+
+[[prestige]]
+level = 17
+money_bonus_percent = 39
+shard_multiplier = 1.0
+money_requirement = 29000000
+shard_requirement = 4000
+
+[[prestige]]
+level = 18
+money_bonus_percent = 41
+shard_multiplier = 1.0
+money_requirement = 30000000
+shard_requirement = 4200
+
+[[prestige]]
+level = 19
+money_bonus_percent = 43
+shard_multiplier = 1.0
+money_requirement = 31000000
+shard_requirement = 4400
+
+[[prestige]]
+level = 20
+money_bonus_percent = 45
+shard_multiplier = 1.0
+money_requirement = 32000000
+shard_requirement = 4600
+
+[[prestige]]
+level = 21
+money_bonus_percent = 47
+shard_multiplier = 1.0
+money_requirement = 33000000
+shard_requirement = 4800
+
+[[prestige]]
+level = 22
+money_bonus_percent = 49
+shard_multiplier = 1.0
+money_requirement = 34000000
+shard_requirement = 5000
+
+[[prestige]]
+level = 23
+money_bonus_percent = 51
+shard_multiplier = 1.0
+money_requirement = 35000000
+shard_requirement = 5200
+
+[[prestige]]
+level = 24
+money_bonus_percent = 53
+shard_multiplier = 1.0
+money_requirement = 37000000
+shard_requirement = 5200
+
+[[prestige]]
+level = 25
+money_bonus_percent = 55
+shard_multiplier = 1.0
+money_requirement = 38000000
+shard_requirement = 5200
+
+[[prestige]]
+level = 26
+money_bonus_percent = 60
+shard_multiplier = 1.0
+money_requirement = 45000000
+shard_requirement = 6000
+
+[[prestige]]
+level = 27
+money_bonus_percent = 62
+shard_multiplier = 1.15
+money_requirement = 140000000
+shard_requirement = 14000
+
+[[prestige]]
+level = 28
+money_bonus_percent = 64
+shard_multiplier = 1.0
+money_requirement = 155000000
+shard_requirement = 16000
+
+[[prestige]]
+level = 29
+money_bonus_percent = 66
+shard_multiplier = 1.0
+money_requirement = 165000000
+shard_requirement = 19000
+
+[[prestige]]
+level = 30
+money_bonus_percent = 68
+shard_multiplier = 1.0
+money_requirement = 185000000
+shard_requirement = 22000
+
+[[prestige]]
+level = 31
+money_bonus_percent = 70
+shard_multiplier = 1.0
+money_requirement = 360000000
+shard_requirement = 25000
+
+[[prestige]]
+level = 32
+money_bonus_percent = 72
+shard_multiplier = 1.0
+money_requirement = 370000000
+shard_requirement = 29000
+
+[[prestige]]
+level = 33
+money_bonus_percent = 74
+shard_multiplier = 1.0
+money_requirement = 415000000
+shard_requirement = 33000
+
+[[prestige]]
+level = 34
+money_bonus_percent = 76
+shard_multiplier = 1.0
+money_requirement = 460000000
+shard_requirement = 38000
+
+[[prestige]]
+level = 35
+money_bonus_percent = 78
+shard_multiplier = 1.3
+money_requirement = 460000000
+shard_requirement = 44000
+
+[[prestige]]
+level = 36
+money_bonus_percent = 80
+shard_multiplier = 1.0
+money_requirement = 470000000
+shard_requirement = 50000
+
+[[prestige]]
+level = 37
+money_bonus_percent = 82
+shard_multiplier = 1.0
+money_requirement = 555000000
+shard_requirement = 58000
+
+[[prestige]]
+level = 38
+money_bonus_percent = 84
+shard_multiplier = 1.0
+money_requirement = 640000000
+shard_requirement = 66000
+
+[[prestige]]
+level = 39
+money_bonus_percent = 86
+shard_multiplier = 1.0
+money_requirement = 640000000
+shard_requirement = 76000
+
+[[prestige]]
+level = 40
+money_bonus_percent = 88
+shard_multiplier = 1.5
+money_requirement = 900000000
+shard_requirement = 171000
+
+[[prestige]]
+level = 41
+money_bonus_percent = 90
+shard_multiplier = 1.0
+money_requirement = 3700000000
+shard_requirement = 199000
+
+[[prestige]]
+level = 42
+money_bonus_percent = 92
+shard_multiplier = 1.75
+money_requirement = 4250000000
+shard_requirement = 228000
+
+[[prestige]]
+level = 43
+money_bonus_percent = 94
+shard_multiplier = 1.0
+money_requirement = 4850000000
+shard_requirement = 262000
+
+[[prestige]]
+level = 44
+money_bonus_percent = 96
+shard_multiplier = 1.0
+money_requirement = 5600000000
+shard_requirement = 301000
+
+[[prestige]]
+level = 45
+money_bonus_percent = 98
+shard_multiplier = 2.0
+money_requirement = 8050000000
+shard_requirement = 433000
+
+[[prestige]]
+level = 46
+money_bonus_percent = 100
+shard_multiplier = 1.0
+money_requirement = 9250000000
+shard_requirement = 498000
+
+[[prestige]]
+level = 47
+money_bonus_percent = 102
+shard_multiplier = 1.0
+money_requirement = 10650000000
+shard_requirement = 572000
+
+[[prestige]]
+level = 48
+money_bonus_percent = 104
+shard_multiplier = 1.0
+money_requirement = 12250000000
+shard_requirement = 657000
+
+[[prestige]]
+level = 49
+money_bonus_percent = 106
+shard_multiplier = 1.0
+money_requirement = 14050000000
+shard_requirement = 755000
+
+[[prestige]]
+level = 50
+money_bonus_percent = 110
+shard_multiplier = 1.0
+money_requirement = 16200000000
+shard_requirement = 869000
+
+# ============================================================
+#  ITEMS
+#
+#  id          = Minecraft item ID (e.g. "minecraft:diamond")
+#                OR exact in-game display name for custom items
+#                Display name is checked first, then item ID.
+#
+#  label       = Name shown in the overlay UI
+#  base_money  = Base sell price for 1x of this item
+#  base_shards = Shards given per 1x item (omit if none)
+# ============================================================
+
+# --- Vanilla Ores ---
+
+[[items]]
+id = "minecraft:iron_ingot"
+label = "Iron Ingot"
+base_money = 6.00
+
+[[items]]
+id = "minecraft:gold_ingot"
+label = "Gold Ingot"
+base_money = 5.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:coal"
+label = "Coal"
+base_money = 2.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:diamond"
+label = "Diamond"
+base_money = 75.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:redstone"
+label = "Redstone Dust"
+base_money = 3.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:emerald"
+label = "Emerald"
+base_money = 30.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:lapis_lazuli"
+label = "Lapis Lazuli"
+base_money = 4.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:netherite_scrap"
+label = "Netherite Scrap"
+base_money = 250.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:netherite_ingot"
+label = "Netherite Ingot"
+base_money = 1500.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:coal_block"
+label = "Block of Coal"
+base_money = 18.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:iron_block"
+label = "Block of Iron"
+base_money = 54.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:diamond_block"
+label = "Block of Diamond"
+base_money = 675.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:emerald_block"
+label = "Block of Emerald"
+base_money = 270.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:lapis_block"
+label = "Block of Lapis Lazuli"
+base_money = 36.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:gold_block"
+label = "Block of Gold"
+base_money = 135.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:nether_brick"
+label = "Nether Brick"
+base_money = 2.00
+base_shards = 0
+
+[[items]]
+id = "minecraft:netherite_block"
+label = "Block of Netherite"
+base_money = 13500.00
+base_shards = 0
+
+# --- Custom Server Items (matched by display name) ---
+
