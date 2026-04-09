@@ -36,12 +36,18 @@ public class PenTrackerClient implements ClientModInitializer {
     private KeyMapping vaultBrowserKey;
     private KeyMapping minetopKey;
     private KeyMapping ahSellKey;
+    private KeyMapping dKey;
+    private KeyMapping condenseKey;
+    private KeyMapping armKey;
 
     public static KeyMapping getToggleKey()      { return INSTANCE != null ? INSTANCE.toggleKey : null; }
     public static KeyMapping getReloadKey()      { return INSTANCE != null ? INSTANCE.reloadKey : null; }
     public static KeyMapping getVaultBrowserKey(){ return INSTANCE != null ? INSTANCE.vaultBrowserKey : null; }
     public static KeyMapping getMinetopKey()     { return INSTANCE != null ? INSTANCE.minetopKey : null; }
     public static KeyMapping getAhSellKey()      { return INSTANCE != null ? INSTANCE.ahSellKey : null; }
+    public static KeyMapping getDKey()           { return INSTANCE != null ? INSTANCE.dKey : null; }
+    public static KeyMapping getCondenseKey()    { return INSTANCE != null ? INSTANCE.condenseKey : null; }
+    public static KeyMapping getArmKey()         { return INSTANCE != null ? INSTANCE.armKey : null; }
 
     @Override
     public void onInitializeClient() {
@@ -94,6 +100,27 @@ public class PenTrackerClient implements ClientModInitializer {
             Category.MISC
         ));
 
+        dKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            "key.pen_tracker.d",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN,
+            Category.MISC
+        ));
+
+        condenseKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            "key.pen_tracker.condense",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN,
+            Category.MISC
+        ));
+
+        armKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            "key.pen_tracker.arm",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN,
+            Category.MISC
+        ));
+
         configManager.init();
         vaultCache.init();
         VaultCacheInterceptor.init(vaultCache, fishingTracker);
@@ -111,6 +138,10 @@ public class PenTrackerClient implements ClientModInitializer {
                 ConfigManager cm = configManager;
                 if (cm.getDisplay().suppressVaultNotifications) return false;
             }
+            if (text.startsWith("Vote") || text.contains("[Vote]") || text.contains("has voted") || text.contains("vote for the server")) {
+                ConfigManager cm = configManager;
+                if (cm.getDisplay().suppressVotePopups) return false;
+            }
             return true;
         });
 
@@ -119,6 +150,15 @@ public class PenTrackerClient implements ClientModInitializer {
                 .executes(ctx -> { configManager.saveMode("prestige"); return 1; }));
             dispatcher.register(ClientCommandManager.literal("phshards")
                 .executes(ctx -> { configManager.saveMode("shards"); return 1; }));
+            dispatcher.register(ClientCommandManager.literal("phshards")
+                .then(ClientCommandManager.literal("clear")
+                    .executes(ctx -> {
+                        shardTracker.reset();
+                        ctx.getSource().sendFeedback(
+                            net.minecraft.network.chat.Component.literal("§a[PenTracker] §7Shard tracker cleared.")
+                        );
+                        return 1;
+                    })));
             dispatcher.register(ClientCommandManager.literal("phmining")
                 .executes(ctx -> { configManager.saveMode("mining"); return 1; }));
             dispatcher.register(ClientCommandManager.literal("phmoney")
@@ -227,7 +267,8 @@ public class PenTrackerClient implements ClientModInitializer {
             while (vaultBrowserKey.consumeClick()) {
                 if (client.screen == null) {
                     int vaultCount = configManager.getDisplay().vaultCount;
-                    client.setScreen(new VaultBrowserScreen(vaultCache, vaultCount, configManager));
+                    int lastVault = configManager.getDisplay().lastVault;
+                    client.setScreen(new VaultBrowserScreen(vaultCache, vaultCount, configManager, lastVault));
                 }
             }
             while (minetopKey.consumeClick()) {
@@ -238,6 +279,21 @@ public class PenTrackerClient implements ClientModInitializer {
             while (ahSellKey.consumeClick()) {
                 if (client.getConnection() != null) {
                     client.getConnection().sendCommand("ah sell 100000000000 -b");
+                }
+            }
+            while (dKey.consumeClick()) {
+                if (client.getConnection() != null) {
+                    client.getConnection().sendCommand("d");
+                }
+            }
+            while (condenseKey.consumeClick()) {
+                if (client.getConnection() != null) {
+                    client.getConnection().sendCommand("condense");
+                }
+            }
+            while (armKey.consumeClick()) {
+                if (client.getConnection() != null) {
+                    client.getConnection().sendCommand("arm gui");
                 }
             }
         });

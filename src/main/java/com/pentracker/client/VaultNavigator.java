@@ -5,6 +5,8 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import org.lwjgl.glfw.GLFW;
 
 import org.slf4j.Logger;
@@ -165,6 +167,7 @@ public class VaultNavigator {
                 lastNavMs = now;
                 pendingVaultNumber = lastVaultNumber - 1;
                 Minecraft.getInstance().getConnection().sendCommand("v " + pendingVaultNumber);
+                playNavSound();
                 LOGGER.info("[PenTracker] Navigating to vault {}", pendingVaultNumber);
             }
         }
@@ -173,7 +176,19 @@ public class VaultNavigator {
             lastNavMs = now;
             pendingVaultNumber = lastVaultNumber + 1;
             Minecraft.getInstance().getConnection().sendCommand("v " + pendingVaultNumber);
+            playNavSound();
             LOGGER.info("[PenTracker] Navigating to vault {}", pendingVaultNumber);
+        }
+    }
+
+
+    private void playNavSound() {
+        Minecraft client = Minecraft.getInstance();
+        if (client.player != null && client.level != null) {
+            client.level.playLocalSound(
+                client.player.getX(), client.player.getY(), client.player.getZ(),
+                SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.MASTER, 0.5f, 1.0f, false
+            );
         }
     }
 }

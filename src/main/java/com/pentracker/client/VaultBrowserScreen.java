@@ -7,6 +7,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.List;
@@ -198,14 +200,30 @@ public class VaultBrowserScreen extends Screen {
         g.drawString(font, label, x + 6, y + 6, fg, false);
     }
 
+    private void playArrowSound() {
+        Minecraft client = Minecraft.getInstance();
+        if (client.level != null) {
+            client.level.playLocalSound(
+                client.player.getX(), client.player.getY(), client.player.getZ(),
+                SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.MASTER, 0.5f, 1.0f, false
+            );
+        }
+    }
+
     private void handleClick(double mx, double my) {
         int arrowY = guiTop + GUI_HEIGHT / 2 - 10;
 
         if (mx >= guiLeft - 22 && mx <= guiLeft - 2 && my >= arrowY && my <= arrowY + 20 && currentVault > 1) {
-            currentVault--; return;
+            currentVault--;
+            configManager.saveLastVault(currentVault);
+            playArrowSound();
+            return;
         }
         if (mx >= guiLeft + GUI_WIDTH + 2 && mx <= guiLeft + GUI_WIDTH + 22 && my >= arrowY && my <= arrowY + 20 && currentVault < vaultCount) {
-            currentVault++; return;
+            currentVault++;
+            configManager.saveLastVault(currentVault);
+            playArrowSound();
+            return;
         }
         int px = guiLeft + GUI_WIDTH / 2 - 7;
         int py = guiTop + 3;

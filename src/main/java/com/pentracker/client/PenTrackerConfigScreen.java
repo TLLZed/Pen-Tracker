@@ -45,6 +45,7 @@ public class PenTrackerConfigScreen extends Screen {
         draft.suppressKeyWithdraw  = src.suppressKeyWithdraw;
         draft.suppressMiningNotifications = src.suppressMiningNotifications;
         draft.suppressVaultNotifications  = src.suppressVaultNotifications;
+        draft.suppressVotePopups          = src.suppressVotePopups;
         draft.vaultNavCooldownMs   = src.vaultNavCooldownMs;
         draft.fishTaxPercent       = src.fishTaxPercent;
         draft.vaultCount           = src.vaultCount;
@@ -139,6 +140,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = toggle(g, y, mouseX, mouseY, "Suppress Fish Sell",      "Hide fish merchant sell messages",     draft.suppressFishSell,     "suppressFishSell",     viewTop, viewBottom);
         y = toggle(g, y, mouseX, mouseY, "Suppress Mining Notices", "Hide 'Mining > ...' notifications",   draft.suppressMiningNotifications, "suppressMiningNotifications", viewTop, viewBottom);
         y = toggle(g, y, mouseX, mouseY, "Suppress Vault Notices", "Hide 'Vault #X opened/closed' messages", draft.suppressVaultNotifications,  "suppressVaultNotifications",  viewTop, viewBottom);
+        y = toggle(g, y, mouseX, mouseY, "Suppress Vote Popups",  "Hide vote notification messages",          draft.suppressVotePopups,          "suppressVotePopups",          viewTop, viewBottom);
 
         y = section(g, y, "§aVault", viewTop, viewBottom);
         y = editRow(g, y, "Vault Count", boxVaultCount, viewTop, viewBottom);
@@ -240,6 +242,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = checkToggle(y, mx, my, "suppressFishSell");
         y = checkToggle(y, mx, my, "suppressMiningNotifications");
         y = checkToggle(y, mx, my, "suppressVaultNotifications");
+        y = checkToggle(y, mx, my, "suppressVotePopups");
 
         y = skipSection(y);
         y = skipEdit(y); // vaultCount
@@ -265,6 +268,7 @@ public class PenTrackerConfigScreen extends Screen {
                 case "suppressFishSell"             -> draft.suppressFishSell             = !draft.suppressFishSell;
                 case "suppressMiningNotifications"  -> draft.suppressMiningNotifications  = !draft.suppressMiningNotifications;
                 case "suppressVaultNotifications"   -> draft.suppressVaultNotifications   = !draft.suppressVaultNotifications;
+                case "suppressVotePopups"           -> draft.suppressVotePopups           = !draft.suppressVotePopups;
             }
         }
         return y + ENTRY_H;

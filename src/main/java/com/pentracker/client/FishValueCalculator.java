@@ -118,9 +118,13 @@ public class FishValueCalculator {
 
     private static final double SELL_TAX = 0.87; // 13% server sell tax
 
+    // P40+ sell multiplier bonus added in server update
+    private static final double P40_SELL_MULTI = 1.5;
+
     public static double calculateFishValue(String customItem, double size, double weight, int prestigeLevel) {
         double basePrice = BASE_PRICES.getOrDefault(customItem, 15.0);
         double multiplier = getPrestigeMultiplier(prestigeLevel);
-        return basePrice * (weight + size) * multiplier * SELL_TAX;
+        double sellMulti = prestigeLevel >= 40 ? P40_SELL_MULTI : 1.0;
+        return basePrice * (weight + size) * multiplier * SELL_TAX * sellMulti;
     }
 }

@@ -22,6 +22,7 @@ public class CookieScanner {
     private static final double MONEY_PERCENT_GLOBAL = 0.70;
     private static final double MONEY_PERCENT_GT     = 0.55;
     private static final String KEY_GT_ORIGIN        = "penbakery:gt_origin_level";
+    private static final String KEY_SUPER_COOKIE     = "penbakery:super_cookie";
 
     // money_multipliers per prestige from server config
     private static final double[] MONEY_MULTIPLIERS = {
@@ -42,7 +43,7 @@ public class CookieScanner {
         public int bakingWheat;
         public int bakingCocoa;
         public int cookies;
-        public int superCookies; // cookies / 576
+        public int superCookies; // directly scanned from inventory
         public int possibleBatches; // min(wheat/2, cocoa/1)
         public int possibleCookiesFromIngredients; // batches * 8
         public double cookieSellValue; // value of cookies currently held
@@ -77,6 +78,12 @@ public class CookieScanner {
                 if (PdcHelper.getInt(stack, KEY_GT_ORIGIN) == 1) result.isGreenThumb = true;
                 checkOwnership(stack, KEY_HARVESTED_BY, prestigeLevel, KEY_INGREDIENT_PRESTIGE, result);
 
+            } else if (PdcHelper.hasKey(stack, KEY_SUPER_COOKIE)) {
+                // Super cookie — separate item, no bakery_cookie key
+                result.superCookies += stack.getCount();
+                if (PdcHelper.getInt(stack, KEY_GT_ORIGIN) == 1) result.isGreenThumb = true;
+                checkOwnership(stack, KEY_BAKED_BY, prestigeLevel, KEY_COOKIE_PRESTIGE, result);
+
             } else if (PdcHelper.hasKey(stack, KEY_BAKERY_COOKIE)) {
                 result.cookies += stack.getCount();
                 if (PdcHelper.getInt(stack, KEY_GT_ORIGIN) == 1) result.isGreenThumb = true;
@@ -89,12 +96,12 @@ public class CookieScanner {
             }
         }
 
-        result.superCookies = result.cookies / 576;
         result.possibleBatches = Math.min(result.bakingWheat / 2, result.bakingCocoa);
         result.possibleCookiesFromIngredients = result.possibleBatches * 8;
 
         double moneyPercent = result.isGreenThumb ? 0.50 : MONEY_PERCENT_GLOBAL;
-        result.cookieSellValue = COOKIE_VALUE * multiplier * moneyPercent * result.cookies;
+        double totalCookieCount = result.cookies + (result.superCookies * 576L);
+        result.cookieSellValue = COOKIE_VALUE * multiplier * moneyPercent * totalCookieCount;
 
         return result;
     }

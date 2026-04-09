@@ -4,5 +4,8 @@
   "key.pen_tracker.vault_browser": "Open Vault Browser",
   "key.pen_tracker.minetop": "Send /minetop",
   "key.pen_tracker.ah_sell": "AH Sell (100000000000 -b)",
+  "key.pen_tracker.d": "Send /d",
+  "key.pen_tracker.condense": "Send /condense",
+  "key.pen_tracker.arm": "Send /arm gui",
   "category.pen_tracker": "PEN Tracker"
 }
