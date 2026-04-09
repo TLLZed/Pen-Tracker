@@ -86,6 +86,21 @@ public class PenTrackerConfigScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("§cCancel"), btn -> {
             onClose();
         }).pos(width / 2 + 5, height - FOOTER_H + 10).size(100, 20).build());
+
+        addRenderableWidget(Button.builder(Component.literal("§eMOVE OVERLAY"), btn -> {
+            TrackerOverlay overlay = PenTrackerClient.getOverlay();
+            if (overlay != null) {
+                minecraft.setScreen(new DragOverlayScreen(overlay, this));
+            }
+        }).pos(width / 2 - 55, height - FOOTER_H - 16).size(110, 14).build());
+    }
+
+    /** Called when returning from DragOverlayScreen to sync box values with actual position */
+    public void refreshWindowBoxes() {
+        draft.windowX = configManager.getDisplay().windowX;
+        draft.windowY = configManager.getDisplay().windowY;
+        if (boxWindowX != null) boxWindowX.setValue(String.valueOf(draft.windowX));
+        if (boxWindowY != null) boxWindowY.setValue(String.valueOf(draft.windowY));
     }
 
     private EditBox makeBox(int x, int w, String value) {

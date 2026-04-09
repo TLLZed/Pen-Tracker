@@ -9,6 +9,9 @@ import java.util.List;
 public class TrackerOverlay {
 
     private boolean visible = true;
+    private boolean dragging = false;
+    private int dragOffsetX = 0;
+    private int dragOffsetY = 0;
     private List<InventoryScanner.InventoryRow> cachedRows = List.of();
     private CookieScanner.CookieScanResult cachedCookies = new CookieScanner.CookieScanResult();
     private FishingTracker.FishScanResult cachedFish = new FishingTracker.FishScanResult();
@@ -425,4 +428,31 @@ public class TrackerOverlay {
         if (value >= 1_000) return String.format("%.1fK", value / 1_000);
         return String.format("%.1f", value);
     }
+
+    public boolean isDragging() { return dragging; }
+
+    public void startDrag(int mouseX, int mouseY) {
+        TomlParser.DisplayConfig display = configManager.getDisplay();
+        dragOffsetX = mouseX - display.windowX;
+        dragOffsetY = mouseY - display.windowY;
+        dragging = true;
+    }
+
+    public void updateDrag(int mouseX, int mouseY) {
+        if (!dragging) return;
+        TomlParser.DisplayConfig display = configManager.getDisplay();
+        display.windowX = mouseX - dragOffsetX;
+        display.windowY = mouseY - dragOffsetY;
+    }
+
+    public void stopDrag() {
+        if (!dragging) return;
+        dragging = false;
+        TomlParser.DisplayConfig display = configManager.getDisplay();
+        configManager.saveWindowPosition(display.windowX, display.windowY);
+    }
+
+    public int getWindowX() { return configManager.getDisplay().windowX; }
+    public int getWindowY() { return configManager.getDisplay().windowY; }
+    public int getWindowWidth() { return WINDOW_WIDTH; }
 }

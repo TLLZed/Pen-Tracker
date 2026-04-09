@@ -95,6 +95,20 @@ public class ConfigManager {
         }
     }
 
+    public void saveWindowPosition(int x, int y) {
+        config.display.windowX = x;
+        config.display.windowY = y;
+        try {
+            Path path = getConfigPath();
+            String content = Files.readString(path);
+            content = content.replaceFirst("(?m)(^\\s*window_x\\s*=\\s*)[\\d]+", "$1" + x);
+            content = content.replaceFirst("(?m)(^\\s*window_y\\s*=\\s*)[\\d]+", "$1" + y);
+            Files.writeString(path, content);
+        } catch (Exception e) {
+            LOGGER.error("[PenTracker] Failed to save window position: {}", e.getMessage());
+        }
+    }
+
     public void saveLastVault(int vault) {
         config.display.lastVault = vault;
         try {
@@ -117,6 +131,8 @@ public class ConfigManager {
         try {
             Path path = getConfigPath();
             String content = Files.readString(path);
+            content = setOrAdd(content, "window_x",              String.valueOf(d.windowX));
+            content = setOrAdd(content, "window_y",              String.valueOf(d.windowY));
             content = setOrAdd(content, "overlay_enabled",        String.valueOf(d.overlayEnabled));
             content = setOrAdd(content, "suppress_shard_balance", String.valueOf(d.suppressShardBalance));
             content = setOrAdd(content, "suppress_bal_response",  String.valueOf(d.suppressBalResponse));

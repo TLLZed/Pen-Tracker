@@ -1,6 +1,7 @@
 package com.pentracker.client;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
@@ -40,6 +41,7 @@ public class PenTrackerClient implements ClientModInitializer {
     private KeyMapping condenseKey;
     private KeyMapping armKey;
 
+    public static TrackerOverlay getOverlay()    { return INSTANCE != null ? INSTANCE.overlay : null; }
     public static KeyMapping getToggleKey()      { return INSTANCE != null ? INSTANCE.toggleKey : null; }
     public static KeyMapping getReloadKey()      { return INSTANCE != null ? INSTANCE.reloadKey : null; }
     public static KeyMapping getVaultBrowserKey(){ return INSTANCE != null ? INSTANCE.vaultBrowserKey : null; }
@@ -296,6 +298,21 @@ public class PenTrackerClient implements ClientModInitializer {
                     client.getConnection().sendCommand("arm gui");
                 }
             }
+        });
+
+        // Intercept /v command — redirect to last opened vault on the server
+        ClientSendMessageEvents.ALLOW_COMMAND.register(command -> {
+            String trimmed = command.trim();
+            // Bare /v or /vault with no number — open last vault
+            if (trimmed.equalsIgnoreCase("v") || trimmed.equalsIgnoreCase("vault")) {
+                int lastVault = configManager.getDisplay().lastVault;
+                net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                if (mc.getConnection() != null) {
+                    mc.getConnection().sendCommand("v " + lastVault);
+                }
+                return false; // cancel original command
+            }
+            return true;
         });
 
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> configManager.shutdown());

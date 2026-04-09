@@ -54,6 +54,7 @@ public class VaultNavigator {
             lastVaultNumber = Integer.parseInt(m.group(1));
             pendingVaultNumber = -1;
             wasMouseDown = false;
+            if (configManager != null) configManager.saveLastVault(lastVaultNumber);
 
             ScreenEvents.afterRender(screen).register((s, graphics, mouseX, mouseY, delta) -> {
                 renderButtons(s, graphics, mouseX, mouseY);
