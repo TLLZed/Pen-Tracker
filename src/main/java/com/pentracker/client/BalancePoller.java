@@ -31,7 +31,18 @@ public class BalancePoller {
     public void init() {
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
             String text = message.getString();
-            if (text.contains("Balance") && text.contains("$") && !text.contains("Commissary") && !text.contains("Shop") && !text.contains("AutoSell")) {
+            // Log every message that contains Balance and $ so we can debug
+            if (text.contains("Balance") && text.contains("$")) {
+                LOGGER.info("[PenTracker] BalancePoller candidate: '{}'", text);
+            }
+            String lowerText = text.toLowerCase();
+            boolean isPayMessage = lowerText.contains("you got") || lowerText.contains("you have sent")
+                || lowerText.contains("paid") || (text.contains("from") && text.contains("Balance:"))
+                || (text.contains("to ") && text.contains("sent"));
+            boolean isBalResponse = !isPayMessage
+                && (text.contains("Balance") && text.contains("$"))
+                && !text.contains("Commissary") && !text.contains("Shop") && !text.contains("AutoSell");
+            if (isBalResponse) {
                 handleResponse(text);
                 ConfigManager cm = PenTrackerClient.getConfigManager();
                 return cm == null || !cm.getDisplay().suppressBalResponse;

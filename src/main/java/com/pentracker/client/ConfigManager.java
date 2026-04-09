@@ -109,6 +109,22 @@ public class ConfigManager {
         }
     }
 
+    public void saveScale(float scale) {
+        config.display.overlayScale = scale;
+        try {
+            Path path = getConfigPath();
+            String content = Files.readString(path);
+            if (content.contains("overlay_scale")) {
+                content = content.replaceFirst("(?m)(^\\s*overlay_scale\\s*=\\s*)[\\d.]+", "$1" + scale);
+            } else {
+                content = content.replaceFirst("(?m)(^\\s*last_vault\\s*=.*)", "$1\noverlay_scale = " + scale);
+            }
+            Files.writeString(path, content);
+        } catch (Exception e) {
+            LOGGER.error("[PenTracker] Failed to save overlay_scale: {}", e.getMessage());
+        }
+    }
+
     public void saveLastVault(int vault) {
         config.display.lastVault = vault;
         try {
@@ -143,7 +159,9 @@ public class ConfigManager {
             content = setOrAdd(content, "suppress_mining_notifications", String.valueOf(d.suppressMiningNotifications));
             content = setOrAdd(content, "suppress_vault_notifications",  String.valueOf(d.suppressVaultNotifications));
             content = setOrAdd(content, "suppress_vote_popups",          String.valueOf(d.suppressVotePopups));
+            content = setOrAdd(content, "suppress_sorry_messages",       String.valueOf(d.suppressSorryMessages));
             content = setOrAdd(content, "last_vault",                    String.valueOf(d.lastVault));
+            content = setOrAdd(content, "overlay_scale",                 String.valueOf(d.overlayScale));
             content = setOrAdd(content, "vault_nav_cooldown_ms",  String.valueOf(d.vaultNavCooldownMs));
             content = setOrAdd(content, "fish_tax_percent",       String.valueOf(d.fishTaxPercent));
             content = setOrAdd(content, "vault_count",            String.valueOf(d.vaultCount));

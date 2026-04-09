@@ -40,6 +40,8 @@ public class PenTrackerClient implements ClientModInitializer {
     private KeyMapping dKey;
     private KeyMapping condenseKey;
     private KeyMapping armKey;
+    private KeyMapping prestigeKey;
+    private KeyMapping bakeKey;
 
     public static TrackerOverlay getOverlay()    { return INSTANCE != null ? INSTANCE.overlay : null; }
     public static KeyMapping getToggleKey()      { return INSTANCE != null ? INSTANCE.toggleKey : null; }
@@ -50,6 +52,8 @@ public class PenTrackerClient implements ClientModInitializer {
     public static KeyMapping getDKey()           { return INSTANCE != null ? INSTANCE.dKey : null; }
     public static KeyMapping getCondenseKey()    { return INSTANCE != null ? INSTANCE.condenseKey : null; }
     public static KeyMapping getArmKey()         { return INSTANCE != null ? INSTANCE.armKey : null; }
+    public static KeyMapping getPrestigeKey()    { return INSTANCE != null ? INSTANCE.prestigeKey : null; }
+    public static KeyMapping getBakeKey()        { return INSTANCE != null ? INSTANCE.bakeKey : null; }
 
     @Override
     public void onInitializeClient() {
@@ -123,6 +127,20 @@ public class PenTrackerClient implements ClientModInitializer {
             Category.MISC
         ));
 
+        prestigeKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            "key.pen_tracker.prestige",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN,
+            Category.MISC
+        ));
+
+        bakeKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            "key.pen_tracker.bake",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_UNKNOWN,
+            Category.MISC
+        ));
+
         configManager.init();
         vaultCache.init();
         VaultCacheInterceptor.init(vaultCache, fishingTracker);
@@ -143,6 +161,13 @@ public class PenTrackerClient implements ClientModInitializer {
             if (text.startsWith("Vote") || text.contains("[Vote]") || text.contains("has voted") || text.contains("vote for the server")) {
                 ConfigManager cm = configManager;
                 if (cm.getDisplay().suppressVotePopups) return false;
+            }
+            // Suppress server "Sorry, you can't do X here" restriction messages
+            if ((text.contains("Sorry") && (text.contains("can't break") || text.contains("can't place")
+                || text.contains("can't open") || text.contains("cannot be") || text.contains("can't do")))
+                || text.startsWith("Hey! Sorry")) {
+                ConfigManager cm = configManager;
+                if (cm.getDisplay().suppressSorryMessages) return false;
             }
             return true;
         });
@@ -296,6 +321,16 @@ public class PenTrackerClient implements ClientModInitializer {
             while (armKey.consumeClick()) {
                 if (client.getConnection() != null) {
                     client.getConnection().sendCommand("arm gui");
+                }
+            }
+            while (prestigeKey.consumeClick()) {
+                if (client.getConnection() != null) {
+                    client.getConnection().sendCommand("prestige");
+                }
+            }
+            while (bakeKey.consumeClick()) {
+                if (client.getConnection() != null) {
+                    client.getConnection().sendCommand("bake");
                 }
             }
         });

@@ -28,7 +28,7 @@ public class PenTrackerConfigScreen extends Screen {
     private int cx; // left edge of content
 
     // EditBox widgets for number fields
-    private EditBox boxWindowX, boxWindowY, boxPrestige, boxVaultCount, boxCooldown, boxFishTax;
+    private EditBox boxWindowX, boxWindowY, boxPrestige, boxVaultCount, boxCooldown, boxFishTax, boxScale;
 
     public PenTrackerConfigScreen(Screen parent, ConfigManager configManager) {
         super(Component.literal("PEN Tracker Settings"));
@@ -46,12 +46,14 @@ public class PenTrackerConfigScreen extends Screen {
         draft.suppressMiningNotifications = src.suppressMiningNotifications;
         draft.suppressVaultNotifications  = src.suppressVaultNotifications;
         draft.suppressVotePopups          = src.suppressVotePopups;
+        draft.suppressSorryMessages       = src.suppressSorryMessages;
         draft.vaultNavCooldownMs   = src.vaultNavCooldownMs;
         draft.fishTaxPercent       = src.fishTaxPercent;
         draft.vaultCount           = src.vaultCount;
         draft.prestigeLevel        = src.prestigeLevel;
         draft.windowX              = src.windowX;
         draft.windowY              = src.windowY;
+        draft.overlayScale         = src.overlayScale;
         draft.mode                 = src.mode;
     }
 
@@ -69,6 +71,7 @@ public class PenTrackerConfigScreen extends Screen {
         boxVaultCount= makeBox(fieldX + CONTENT_W - 230 - fieldW - 10, fieldW, String.valueOf(draft.vaultCount));
         boxCooldown  = makeBox(fieldX, fieldW, String.valueOf(draft.vaultNavCooldownMs));
         boxFishTax   = makeBox(fieldX, fieldW, String.valueOf((int)draft.fishTaxPercent));
+        boxScale     = makeBox(fieldX, fieldW, String.valueOf(draft.overlayScale));
 
         addRenderableWidget(boxWindowX);
         addRenderableWidget(boxWindowY);
@@ -76,6 +79,7 @@ public class PenTrackerConfigScreen extends Screen {
         addRenderableWidget(boxVaultCount);
         addRenderableWidget(boxCooldown);
         addRenderableWidget(boxFishTax);
+        addRenderableWidget(boxScale);
 
         addRenderableWidget(Button.builder(Component.literal("§aSave"), btn -> {
             applyDraft();
@@ -101,6 +105,8 @@ public class PenTrackerConfigScreen extends Screen {
         draft.windowY = configManager.getDisplay().windowY;
         if (boxWindowX != null) boxWindowX.setValue(String.valueOf(draft.windowX));
         if (boxWindowY != null) boxWindowY.setValue(String.valueOf(draft.windowY));
+        draft.overlayScale = configManager.getDisplay().overlayScale;
+        if (boxScale != null) boxScale.setValue(String.valueOf(draft.overlayScale));
     }
 
     private EditBox makeBox(int x, int w, String value) {
@@ -117,6 +123,7 @@ public class PenTrackerConfigScreen extends Screen {
         try { draft.vaultCount = Integer.parseInt(boxVaultCount.getValue().trim()); } catch (Exception ignored) {}
         try { draft.vaultNavCooldownMs = Integer.parseInt(boxCooldown.getValue().trim()); } catch (Exception ignored) {}
         try { draft.fishTaxPercent = Double.parseDouble(boxFishTax.getValue().trim()); } catch (Exception ignored) {}
+        try { draft.overlayScale = Float.parseFloat(boxScale.getValue().trim()); draft.overlayScale = Math.max(0.25f, Math.min(2.5f, draft.overlayScale)); } catch (Exception ignored) {}
     }
 
     @Override
@@ -144,6 +151,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = toggle(g, y, mouseX, mouseY, "Overlay Enabled", "Show the PEN Tracker HUD", draft.overlayEnabled, "overlayEnabled", viewTop, viewBottom);
         y = editRow(g, y, "Overlay X Position", boxWindowX, viewTop, viewBottom);
         y = editRow(g, y, "Overlay Y Position", boxWindowY, viewTop, viewBottom);
+        y = editRow(g, y, "Overlay Scale (0.25-2.5)", boxScale, viewTop, viewBottom);
         y = editRow(g, y, "Prestige Level (0-50)", boxPrestige, viewTop, viewBottom);
 
         y = section(g, y, "§cMessage Suppression", viewTop, viewBottom);
@@ -156,6 +164,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = toggle(g, y, mouseX, mouseY, "Suppress Mining Notices", "Hide 'Mining > ...' notifications",   draft.suppressMiningNotifications, "suppressMiningNotifications", viewTop, viewBottom);
         y = toggle(g, y, mouseX, mouseY, "Suppress Vault Notices", "Hide 'Vault #X opened/closed' messages", draft.suppressVaultNotifications,  "suppressVaultNotifications",  viewTop, viewBottom);
         y = toggle(g, y, mouseX, mouseY, "Suppress Vote Popups",  "Hide vote notification messages",          draft.suppressVotePopups,          "suppressVotePopups",          viewTop, viewBottom);
+        y = toggle(g, y, mouseX, mouseY, "Suppress Sorry Msgs",  "Hide 'Sorry, you can\'t do X here' messages", draft.suppressSorryMessages,       "suppressSorryMessages",       viewTop, viewBottom);
 
         y = section(g, y, "§aVault", viewTop, viewBottom);
         y = editRow(g, y, "Vault Count", boxVaultCount, viewTop, viewBottom);
@@ -169,6 +178,12 @@ public class PenTrackerConfigScreen extends Screen {
         y = keybindRow(g, y, "Reload Config",   PenTrackerClient.getReloadKey(),        viewTop, viewBottom);
         y = keybindRow(g, y, "Vault Browser",   PenTrackerClient.getVaultBrowserKey(),  viewTop, viewBottom);
         y = keybindRow(g, y, "Mine Top",        PenTrackerClient.getMinetopKey(),        viewTop, viewBottom);
+        y = keybindRow(g, y, "AH Sell",          PenTrackerClient.getAhSellKey(),         viewTop, viewBottom);
+        y = keybindRow(g, y, "Deposit (/d)",     PenTrackerClient.getDKey(),              viewTop, viewBottom);
+        y = keybindRow(g, y, "Condense",         PenTrackerClient.getCondenseKey(),       viewTop, viewBottom);
+        y = keybindRow(g, y, "Arm GUI",          PenTrackerClient.getArmKey(),            viewTop, viewBottom);
+        y = keybindRow(g, y, "Prestige",         PenTrackerClient.getPrestigeKey(),       viewTop, viewBottom);
+        y = keybindRow(g, y, "Bake",             PenTrackerClient.getBakeKey(),           viewTop, viewBottom);
 
         totalContentHeight = y + scrollY - viewTop + 6;
 
@@ -246,6 +261,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = checkToggle(y, mx, my, "overlayEnabled");
         y = skipEdit(y); // windowX
         y = skipEdit(y); // windowY
+        y = skipEdit(y); // scale
         y = skipEdit(y); // prestige
 
         y = skipSection(y);
@@ -258,6 +274,7 @@ public class PenTrackerConfigScreen extends Screen {
         y = checkToggle(y, mx, my, "suppressMiningNotifications");
         y = checkToggle(y, mx, my, "suppressVaultNotifications");
         y = checkToggle(y, mx, my, "suppressVotePopups");
+        y = checkToggle(y, mx, my, "suppressSorryMessages");
 
         y = skipSection(y);
         y = skipEdit(y); // vaultCount
@@ -265,6 +282,18 @@ public class PenTrackerConfigScreen extends Screen {
 
         y = skipSection(y);
         y = skipEdit(y); // fishTax
+
+        y = skipSection(y); // keybinds section header
+        y = skipEdit(y); // toggle overlay
+        y = skipEdit(y); // reload config
+        y = skipEdit(y); // vault browser
+        y = skipEdit(y); // mine top
+        y = skipEdit(y); // ah sell
+        y = skipEdit(y); // deposit
+        y = skipEdit(y); // condense
+        y = skipEdit(y); // arm gui
+        y = skipEdit(y); // prestige
+        y = skipEdit(y); // bake
     }
 
     private int skipSection(int y) { return y + ENTRY_H + 2; }
@@ -284,6 +313,7 @@ public class PenTrackerConfigScreen extends Screen {
                 case "suppressMiningNotifications"  -> draft.suppressMiningNotifications  = !draft.suppressMiningNotifications;
                 case "suppressVaultNotifications"   -> draft.suppressVaultNotifications   = !draft.suppressVaultNotifications;
                 case "suppressVotePopups"           -> draft.suppressVotePopups           = !draft.suppressVotePopups;
+                case "suppressSorryMessages"        -> draft.suppressSorryMessages        = !draft.suppressSorryMessages;
             }
         }
         return y + ENTRY_H;

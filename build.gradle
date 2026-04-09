@@ -17,6 +17,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     modCompileOnly "com.terraformersmc:modmenu:16.0.0"
+    implementation "org.joml:joml:1.10.8"
 }
 
 processResources {

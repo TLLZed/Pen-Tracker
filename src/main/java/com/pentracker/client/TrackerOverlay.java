@@ -12,6 +12,10 @@ public class TrackerOverlay {
     private boolean dragging = false;
     private int dragOffsetX = 0;
     private int dragOffsetY = 0;
+    private boolean scaling = false;
+    private int scaleAnchorX = 0;
+    private int scaleAnchorY = 0;
+    private float scaleAtStart = 1.0f;
     private List<InventoryScanner.InventoryRow> cachedRows = List.of();
     private CookieScanner.CookieScanResult cachedCookies = new CookieScanner.CookieScanResult();
     private FishingTracker.FishScanResult cachedFish = new FishingTracker.FishScanResult();
@@ -169,6 +173,14 @@ public class TrackerOverlay {
         int x = display.windowX;
         int y = display.windowY;
         int w = WINDOW_WIDTH;
+        float scale = Math.max(0.25f, Math.min(2.5f, display.overlayScale));
+
+        // Apply uniform scale transform around top-left corner of overlay
+        org.joml.Matrix3x2fStack pose = ctx.pose();
+        pose.pushMatrix();
+        pose.translate(x, y);
+        pose.scale(scale);
+        pose.translate(-x, -y);
 
         // Height depends on mode
         int contentHeight;
@@ -283,6 +295,8 @@ public class TrackerOverlay {
         } else if ("fishing".equals(mode)) {
             renderFishRows(ctx, tr, x, curY, w, border, labelCol);
         }
+
+        pose.popMatrix();
     }
 
     private int drawKeyCount(GuiGraphics ctx, net.minecraft.client.gui.Font tr, int count, String label, int color, int x, int y) {
@@ -454,5 +468,32 @@ public class TrackerOverlay {
 
     public int getWindowX() { return configManager.getDisplay().windowX; }
     public int getWindowY() { return configManager.getDisplay().windowY; }
-    public int getWindowWidth() { return WINDOW_WIDTH; }
+    public int getWindowWidth() { return (int)(WINDOW_WIDTH * Math.max(0.25f, Math.min(2.5f, configManager.getDisplay().overlayScale))); }
+    public float getScale() { return Math.max(0.25f, Math.min(2.5f, configManager.getDisplay().overlayScale)); }
+    public int getWindowHeight() { return (int)(200 * getScale()); } // approx scaled height
+
+    public boolean isScaling() { return scaling; }
+
+    public void startScale(int mouseX, int mouseY) {
+        scaleAnchorX = mouseX;
+        scaleAnchorY = mouseY;
+        scaleAtStart = getScale();
+        scaling = true;
+    }
+
+    public void updateScale(int mouseX, int mouseY) {
+        if (!scaling) return;
+        // Distance from anchor determines scale delta
+        int dx = mouseX - scaleAnchorX;
+        int dy = mouseY - scaleAnchorY;
+        float delta = (dx + dy) / 200.0f;
+        float newScale = Math.max(0.25f, Math.min(2.5f, scaleAtStart + delta));
+        configManager.getDisplay().overlayScale = newScale;
+    }
+
+    public void stopScale() {
+        if (!scaling) return;
+        scaling = false;
+        configManager.saveScale(configManager.getDisplay().overlayScale);
+    }
 }

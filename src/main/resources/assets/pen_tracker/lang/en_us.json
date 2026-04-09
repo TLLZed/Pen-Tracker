@@ -7,5 +7,7 @@
   "key.pen_tracker.d": "Send /d",
   "key.pen_tracker.condense": "Send /condense",
   "key.pen_tracker.arm": "Send /arm gui",
+  "key.pen_tracker.prestige": "Send /prestige",
+  "key.pen_tracker.bake": "Send /bake",
   "category.pen_tracker": "PEN Tracker"
 }
