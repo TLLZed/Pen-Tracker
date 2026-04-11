@@ -160,6 +160,8 @@ public class ConfigManager {
             content = setOrAdd(content, "suppress_vault_notifications",  String.valueOf(d.suppressVaultNotifications));
             content = setOrAdd(content, "suppress_vote_popups",          String.valueOf(d.suppressVotePopups));
             content = setOrAdd(content, "suppress_sorry_messages",       String.valueOf(d.suppressSorryMessages));
+            content = setOrAdd(content, "keys_lock_enabled",             String.valueOf(d.keysLockEnabled));
+            content = setOrAdd(content, "keys_lock_prestige",            String.valueOf(d.keysLockPrestige));
             content = setOrAdd(content, "last_vault",                    String.valueOf(d.lastVault));
             content = setOrAdd(content, "overlay_scale",                 String.valueOf(d.overlayScale));
             content = setOrAdd(content, "vault_nav_cooldown_ms",  String.valueOf(d.vaultNavCooldownMs));

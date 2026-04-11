@@ -139,6 +139,7 @@ public class FishingTracker {
                 case "rare"       -> rareKeys      += count;
                 case "epic"       -> epicKeys      += count;
                 case "legendary"  -> legendaryKeys += count;
+                case "vote"       -> {} // vote crate keys — tracked separately
                 default -> LOGGER.info("[PenTracker] Unknown key type: '{}'", type);
             }
             // Also update menu balance if we have a baseline
@@ -163,6 +164,7 @@ public class FishingTracker {
                 case "rare"       -> menuRare      = Math.max(0, menuRare      - count);
                 case "epic"       -> menuEpic      = Math.max(0, menuEpic      - count);
                 case "legendary"  -> menuLegendary = Math.max(0, menuLegendary - count);
+                case "vote"       -> {} // vote crate keys — ignored
                 default -> LOGGER.info("[PenTracker] Unknown key type: '{}'", type);
             }
             menuEverRead = true;

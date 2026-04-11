@@ -28,7 +28,7 @@ public class PenTrackerConfigScreen extends Screen {
     private int cx; // left edge of content
 
     // EditBox widgets for number fields
-    private EditBox boxWindowX, boxWindowY, boxPrestige, boxVaultCount, boxCooldown, boxFishTax, boxScale;
+    private EditBox boxWindowX, boxWindowY, boxPrestige, boxVaultCount, boxCooldown, boxFishTax, boxScale, boxKeysLockPrestige;
 
     public PenTrackerConfigScreen(Screen parent, ConfigManager configManager) {
         super(Component.literal("PEN Tracker Settings"));
@@ -47,6 +47,8 @@ public class PenTrackerConfigScreen extends Screen {
         draft.suppressVaultNotifications  = src.suppressVaultNotifications;
         draft.suppressVotePopups          = src.suppressVotePopups;
         draft.suppressSorryMessages       = src.suppressSorryMessages;
+        draft.keysLockEnabled             = src.keysLockEnabled;
+        draft.keysLockPrestige            = src.keysLockPrestige;
         draft.vaultNavCooldownMs   = src.vaultNavCooldownMs;
         draft.fishTaxPercent       = src.fishTaxPercent;
         draft.vaultCount           = src.vaultCount;
@@ -72,6 +74,7 @@ public class PenTrackerConfigScreen extends Screen {
         boxCooldown  = makeBox(fieldX, fieldW, String.valueOf(draft.vaultNavCooldownMs));
         boxFishTax   = makeBox(fieldX, fieldW, String.valueOf((int)draft.fishTaxPercent));
         boxScale     = makeBox(fieldX, fieldW, String.valueOf(draft.overlayScale));
+        boxKeysLockPrestige = makeBox(fieldX, fieldW, String.valueOf(draft.keysLockPrestige));
 
         addRenderableWidget(boxWindowX);
         addRenderableWidget(boxWindowY);
@@ -80,6 +83,7 @@ public class PenTrackerConfigScreen extends Screen {
         addRenderableWidget(boxCooldown);
         addRenderableWidget(boxFishTax);
         addRenderableWidget(boxScale);
+        addRenderableWidget(boxKeysLockPrestige);
 
         addRenderableWidget(Button.builder(Component.literal("§aSave"), btn -> {
             applyDraft();
@@ -124,6 +128,7 @@ public class PenTrackerConfigScreen extends Screen {
         try { draft.vaultNavCooldownMs = Integer.parseInt(boxCooldown.getValue().trim()); } catch (Exception ignored) {}
         try { draft.fishTaxPercent = Double.parseDouble(boxFishTax.getValue().trim()); } catch (Exception ignored) {}
         try { draft.overlayScale = Float.parseFloat(boxScale.getValue().trim()); draft.overlayScale = Math.max(0.25f, Math.min(2.5f, draft.overlayScale)); } catch (Exception ignored) {}
+        try { draft.keysLockPrestige = Math.max(1, Math.min(50, Integer.parseInt(boxKeysLockPrestige.getValue().trim()))); } catch (Exception ignored) {}
     }
 
     @Override
@@ -169,6 +174,10 @@ public class PenTrackerConfigScreen extends Screen {
         y = section(g, y, "§aVault", viewTop, viewBottom);
         y = editRow(g, y, "Vault Count", boxVaultCount, viewTop, viewBottom);
         y = editRow(g, y, "Nav Cooldown (ms)", boxCooldown, viewTop, viewBottom);
+
+        y = section(g, y, "§eKeys Lock", viewTop, viewBottom);
+        y = toggle(g, y, mouseX, mouseY, "Enable Keys Lock", "Block /keys below a certain prestige", draft.keysLockEnabled, "keysLockEnabled", viewTop, viewBottom);
+        y = editRow(g, y, "Unlock at Prestige (1-50)", boxKeysLockPrestige, viewTop, viewBottom);
 
         y = section(g, y, "§3Fishing", viewTop, viewBottom);
         y = editRow(g, y, "Fish Tax %", boxFishTax, viewTop, viewBottom);
@@ -280,6 +289,10 @@ public class PenTrackerConfigScreen extends Screen {
         y = skipEdit(y); // vaultCount
         y = skipEdit(y); // cooldown
 
+        y = skipSection(y); // keys lock
+        y = checkToggle(y, mx, my, "keysLockEnabled");
+        y = skipEdit(y); // keysLockPrestige
+
         y = skipSection(y);
         y = skipEdit(y); // fishTax
 
@@ -314,6 +327,7 @@ public class PenTrackerConfigScreen extends Screen {
                 case "suppressVaultNotifications"   -> draft.suppressVaultNotifications   = !draft.suppressVaultNotifications;
                 case "suppressVotePopups"           -> draft.suppressVotePopups           = !draft.suppressVotePopups;
                 case "suppressSorryMessages"        -> draft.suppressSorryMessages        = !draft.suppressSorryMessages;
+                case "keysLockEnabled"              -> draft.keysLockEnabled              = !draft.keysLockEnabled;
             }
         }
         return y + ENTRY_H;

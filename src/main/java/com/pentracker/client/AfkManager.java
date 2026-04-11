@@ -1,6 +1,7 @@
 package com.pentracker.client;
 
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.minecraft.client.Minecraft;
@@ -22,12 +23,13 @@ public class AfkManager {
     private static final long PRE_AFK_SUSPEND_MS = 15 * 1000;       // suspend 15s before /afk
     private static final double MOVE_THRESHOLD   = 0.01;
 
-    private long lastActivityMs = System.currentTimeMillis();
+    private long lastActivityMs = -1; // -1 = not yet connected to a server
     private boolean isAfk = false;
     private Vec3 lastPos = null;
     private String cachedPlayerName = null;
 
     private static boolean suspended = false;
+    private static boolean tradeSuspended = false;
 
     private MoneyTracker moneyTracker;
     private ShardTracker shardTracker;
@@ -43,7 +45,8 @@ public class AfkManager {
     }
 
     public static boolean isSuspended()    { return suspended; }
-    public static boolean isModSuspended() { return suspended; }
+    public static boolean isModSuspended() { return suspended || tradeSuspended; }
+    public static void setTradeSuspended(boolean value) { tradeSuspended = value; }
 
     private String getPlayerName() {
         Minecraft client = Minecraft.getInstance();
@@ -52,6 +55,25 @@ public class AfkManager {
     }
 
     public void init() {
+        // Reset idle timer when player joins a server
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+            lastActivityMs = System.currentTimeMillis();
+            isAfk = false;
+            suspended = false;
+            cachedPlayerName = null;
+            LOGGER.info("[PenTracker] Joined server — AFK timer started");
+        });
+
+        // Clear state on disconnect so it doesn't carry over between sessions
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+            lastActivityMs = -1;
+            isAfk = false;
+            suspended = false;
+            tradeSuspended = false;
+            cachedPlayerName = null;
+            LOGGER.info("[PenTracker] Disconnected — AFK state reset");
+        });
+
         // Real player chat = activity
         ClientSendMessageEvents.CHAT.register(message -> {
             if (!isAfk) onActivity("chat");
@@ -105,7 +127,7 @@ public class AfkManager {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null) return;
+            if (client.player == null || lastActivityMs == -1) return;
 
             // Track movement — only counts as activity if not already AFK
             Vec3 pos = client.player.position();

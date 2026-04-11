@@ -31,6 +31,7 @@ public class PenTrackerClient implements ClientModInitializer {
     private CookieScanner cookieScanner;
     private VaultNavigator vaultNavigator;
     private VaultCache vaultCache;
+    private VoteOpener voteOpener;
 
     private KeyMapping toggleKey;
     private KeyMapping reloadKey;
@@ -68,6 +69,7 @@ public class PenTrackerClient implements ClientModInitializer {
         cookieScanner = new CookieScanner();
         vaultNavigator = new VaultNavigator();
         vaultCache = new VaultCache();
+        voteOpener = new VoteOpener();
         overlay = new TrackerOverlay(configManager, scanner, prestigeTracker,
             shardTracker, moneyTracker, balancePoller, fishingTracker, cookieScanner);
 
@@ -146,6 +148,7 @@ public class PenTrackerClient implements ClientModInitializer {
         VaultCacheInterceptor.init(vaultCache, fishingTracker);
         vaultNavigator.init(vaultCache, configManager);
         new AfkManager(moneyTracker, shardTracker, fishingTracker, balancePoller).init();
+        voteOpener.init();
 
         // Suppress mining notifications
         net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
@@ -168,6 +171,12 @@ public class PenTrackerClient implements ClientModInitializer {
                 || text.startsWith("Hey! Sorry")) {
                 ConfigManager cm = configManager;
                 if (cm.getDisplay().suppressSorryMessages) return false;
+            }
+            // Suspend polling during active trades so commands don't abort them
+            if (text.contains("You have started a trade with")) {
+AfkManager.setTradeSuspended(true);
+            } else if (text.contains("Trade") && (text.contains("was aborted") || text.contains("was completed"))) {
+AfkManager.setTradeSuspended(false);
             }
             return true;
         });
@@ -346,6 +355,23 @@ public class PenTrackerClient implements ClientModInitializer {
                     mc.getConnection().sendCommand("v " + lastVault);
                 }
                 return false; // cancel original command
+            }
+            // Block /keys command if keys lock is enabled and player hasn't reached required prestige
+            if (trimmed.equalsIgnoreCase("keys") || trimmed.equalsIgnoreCase("key")) {
+                TomlParser.DisplayConfig display = configManager.getDisplay();
+                if (display.keysLockEnabled) {
+                    int currentPrestige = display.prestigeLevel;
+                    int requiredPrestige = display.keysLockPrestige;
+                    if (currentPrestige < requiredPrestige) {
+                        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+                        if (mc.player != null) {
+                            mc.player.displayClientMessage(net.minecraft.network.chat.Component.literal(
+                                "§c[PEN Tracker] /keys is locked until Prestige " + requiredPrestige + ". You are Prestige " + currentPrestige + "."
+                            ), false);
+                        }
+                        return false; // cancel the command
+                    }
+                }
             }
             return true;
         });

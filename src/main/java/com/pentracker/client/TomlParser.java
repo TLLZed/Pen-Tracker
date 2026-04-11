@@ -39,6 +39,8 @@ public class TomlParser {
         public boolean suppressVaultNotifications = false;
         public boolean suppressVotePopups = false;
         public boolean suppressSorryMessages = false;
+        public boolean keysLockEnabled = false;
+        public int keysLockPrestige = 1;
         public int lastVault = 1;
         public float overlayScale = 1.0f;
         // Vault
@@ -111,6 +113,8 @@ public class TomlParser {
                     case "suppress_vault_notifications"  -> config.display.suppressVaultNotifications  = parseBool(value);
                     case "suppress_vote_popups"          -> config.display.suppressVotePopups          = parseBool(value);
                     case "suppress_sorry_messages"       -> config.display.suppressSorryMessages       = parseBool(value);
+                    case "keys_lock_enabled"             -> config.display.keysLockEnabled             = parseBool(value);
+                    case "keys_lock_prestige"            -> config.display.keysLockPrestige            = (int) parseDouble(value);
                     case "last_vault"                    -> config.display.lastVault                    = parseInt(value);
                     case "overlay_scale"                 -> config.display.overlayScale                 = (float) parseDouble(value);
                     case "vault_nav_cooldown_ms"   -> config.display.vaultNavCooldownMs    = parseInt(value);
